@@ -1,8 +1,12 @@
 package eu.kanade.tachiyomi.extension.ar.mangastarz
 
 import eu.kanade.tachiyomi.multisrc.madara.Madara
+import eu.kanade.tachiyomi.source.model.SManga
 import keiyoushi.annotation.Source
+import keiyoushi.lib.randomua.UserAgentType
+import keiyoushi.lib.randomua.setRandomUserAgent
 import okhttp3.Dns
+import okhttp3.Headers
 import okhttp3.OkHttpClient
 import java.net.Inet4Address
 import java.net.InetAddress
@@ -13,16 +17,30 @@ import java.util.Locale
 abstract class MangaStarz : Madara() {
     // Cloudflare currently advertises IPv6 endpoints that are unreachable on some mobile
     // networks. Prefer IPv4 for this source while retaining the normal DNS fallback.
+    // The site moved from starzmanga.net to starzmanga.org (301); cover both hosts.
     override fun OkHttpClient.Builder.configureClient(): OkHttpClient.Builder = apply {
         dns(object : Dns {
             override fun lookup(hostname: String): List<InetAddress> {
                 val addresses = Dns.SYSTEM.lookup(hostname)
-                if (!hostname.equals("starzmanga.net", ignoreCase = true)) return addresses
+                if (!hostname.equals("starzmanga.org", ignoreCase = true) &&
+                    !hostname.equals("starzmanga.net", ignoreCase = true)
+                ) {
+                    return addresses
+                }
                 val ipv4 = addresses.filterIsInstance<Inet4Address>()
                 return ipv4.ifEmpty { addresses }
             }
         })
     }
+
+    // starzmanga.org answers manga pages with a Cloudflare challenge to generic
+    // clients; send browser headers like a real mobile browser.
+    override fun Headers.Builder.configureHeaders(): Headers.Builder = apply {
+        setRandomUserAgent(UserAgentType.MOBILE, filterInclude = listOf("Chrome"))
+        set("Accept-Language", "ar,en;q=0.9")
+    }
+
+    override fun getMangaUrl(manga: SManga): String = super.getMangaUrl(manga)
 
     override val chapterDateFormat = DateTimeFormatter.ofPattern("d MMMM، yyyy", Locale.forLanguageTag("ar"))
 }
