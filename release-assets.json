@@ -231,12 +231,12 @@
   },
   "eu.kanade.tachiyomi.extension.ar.mangastarz": {
     "apk": {
-      "name": "tachiyomi-ar.mangastarz-v1.6.67.apk",
-      "sha256": "6d0cb7a850ad53e5729c69570336edd8fa5fdf1627de976ef6829811dec0a90e"
+      "name": "tachiyomi-ar.mangastarz-v1.6.68.apk",
+      "sha256": "4dc8d0c43caf37d5c734a80405017eef0316b26f5416c366684272495a3de86f"
     },
     "jar": {
-      "name": "tachiyomi-ar.mangastarz-v1.6.67.jar",
-      "sha256": "d3fc0d77a174754de8a27a7bd2e0c5c80d2d41df2ccf9c8598e22cd1a6769f96"
+      "name": "tachiyomi-ar.mangastarz-v1.6.68.jar",
+      "sha256": "df9a968c86d9e0d0068b76e9ab7a8eff874fb3cdbf7f987590ec2c0366d9dd2e"
     }
   },
   "eu.kanade.tachiyomi.extension.ar.mangaswat": {
