@@ -502,13 +502,13 @@
         "name": "Manga Starz",
         "packageName": "eu.kanade.tachiyomi.extension.ar.mangastarz",
         "resources": {
-          "apkUrl": "https://github.com/Maxofmax20/demos-manga-sources/releases/download/64bac83/tachiyomi-ar.mangastarz-v1.6.70.apk",
+          "apkUrl": "https://github.com/Maxofmax20/demos-manga-sources/releases/download/81a2425/tachiyomi-ar.mangastarz-v1.6.71.apk",
           "iconUrl": "https://cdn.jsdelivr.net/gh/Maxofmax20/demos-manga-sources@main/src/ar/mangastarz/res/mipmap-xhdpi/ic_launcher.png",
-          "jarUrl": "https://github.com/Maxofmax20/demos-manga-sources/releases/download/64bac83/tachiyomi-ar.mangastarz-v1.6.70.jar"
+          "jarUrl": "https://github.com/Maxofmax20/demos-manga-sources/releases/download/81a2425/tachiyomi-ar.mangastarz-v1.6.71.jar"
         },
         "extensionLib": "1.6",
-        "versionCode": "106070",
-        "versionName": "1.6.70",
+        "versionCode": "106071",
+        "versionName": "1.6.71",
         "contentWarning": "CONTENT_WARNING_SAFE",
         "sources": [
           {
@@ -817,13 +817,13 @@
         "name": "Team X",
         "packageName": "eu.kanade.tachiyomi.extension.ar.teamx",
         "resources": {
-          "apkUrl": "https://github.com/Maxofmax20/demos-manga-sources/releases/download/64bac83/tachiyomi-ar.teamx-v1.6.34.apk",
+          "apkUrl": "https://github.com/Maxofmax20/demos-manga-sources/releases/download/81a2425/tachiyomi-ar.teamx-v1.6.35.apk",
           "iconUrl": "https://cdn.jsdelivr.net/gh/Maxofmax20/demos-manga-sources@main/src/ar/teamx/res/mipmap-xhdpi/ic_launcher.png",
-          "jarUrl": "https://github.com/Maxofmax20/demos-manga-sources/releases/download/64bac83/tachiyomi-ar.teamx-v1.6.34.jar"
+          "jarUrl": "https://github.com/Maxofmax20/demos-manga-sources/releases/download/81a2425/tachiyomi-ar.teamx-v1.6.35.jar"
         },
         "extensionLib": "1.6",
-        "versionCode": "106034",
-        "versionName": "1.6.34",
+        "versionCode": "106035",
+        "versionName": "1.6.35",
         "contentWarning": "CONTENT_WARNING_SAFE",
         "sources": [
           {
