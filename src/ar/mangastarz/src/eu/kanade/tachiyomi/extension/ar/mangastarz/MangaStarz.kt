@@ -17,13 +17,15 @@ import java.util.Locale
 abstract class MangaStarz : Madara() {
     // Cloudflare currently advertises IPv6 endpoints that are unreachable on some mobile
     // networks. Prefer IPv4 for this source while retaining the normal DNS fallback.
-    // The site moved from starzmanga.net to starzmanga.org (301); cover both hosts.
+    // The site moved starzmanga.com -> .net -> .org (301 chain); cover all hosts.
+    // .github/workflows/mangastarz-autoupdate.yml follows future moves automatically.
     override fun OkHttpClient.Builder.configureClient(): OkHttpClient.Builder = apply {
         dns(object : Dns {
             override fun lookup(hostname: String): List<InetAddress> {
                 val addresses = Dns.SYSTEM.lookup(hostname)
                 if (!hostname.equals("starzmanga.org", ignoreCase = true) &&
-                    !hostname.equals("starzmanga.net", ignoreCase = true)
+                    !hostname.equals("starzmanga.net", ignoreCase = true) &&
+                    !hostname.equals("starzmanga.com", ignoreCase = true)
                 ) {
                     return addresses
                 }
