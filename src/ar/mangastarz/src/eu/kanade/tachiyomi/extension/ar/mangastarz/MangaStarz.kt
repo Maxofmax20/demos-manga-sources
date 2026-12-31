@@ -14,7 +14,6 @@ import java.net.InetAddress
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlin.time.Duration.Companion.milliseconds
-import kotlin.time.Duration.Companion.seconds
 
 @Source
 abstract class MangaStarz : Madara() {
@@ -25,8 +24,9 @@ abstract class MangaStarz : Madara() {
     override fun OkHttpClient.Builder.configureClient(): OkHttpClient.Builder = apply {
         // Bulk library updates fired unthrottled requests and Cloudflare
         // started challenging mid-run, surfacing as "No chapters found"
-        // for the tail of the list. Pace requests like Team X.
-        rateLimit(2, 1.seconds, interval = 500.milliseconds)
+        // for the tail of the list. 2/s still tripped it on a throttled
+        // IP, so pace at 1 request per 1.5s like Team X.
+        rateLimit(1, 1500.milliseconds, interval = 1500.milliseconds)
         dns(object : Dns {
             override fun lookup(hostname: String): List<InetAddress> {
                 val addresses = Dns.SYSTEM.lookup(hostname)

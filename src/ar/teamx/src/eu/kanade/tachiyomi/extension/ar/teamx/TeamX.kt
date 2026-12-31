@@ -23,29 +23,45 @@ import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.OkHttpClient
 import okhttp3.Response
 import org.jsoup.nodes.Document
-import kotlin.time.Duration.Companion.milliseconds
+import java.util.concurrent.atomic.AtomicLong
 import kotlin.time.Duration.Companion.seconds
 
 @Source
 abstract class TeamX : KeiSource() {
+    // Shared 429 cooldown: when fareeqx throttles us, every in-flight and
+    // queued request pauses instead of piling more hits onto a limited IP.
+    private val cooldownUntilMs = AtomicLong(0L)
+
     override fun OkHttpClient.Builder.configureClient(): OkHttpClient.Builder = apply {
-        // fareeqx.com (ex-olympustaff.com) sits behind Cloudflare and answers
-        // HTTP 429 when a library update fires requests in bursts; 10/s was
-        // far too fast. 2/s spaced 500ms apart keeps ~100 titles to a few
-        // minutes, and a 429 is retried with backoff instead of failing.
-        rateLimit(2, 1.seconds, interval = 500.milliseconds)
+        // fareeqx.com (ex-olympustaff.com) answers HTTP 429 from nginx when a
+        // library update sustains even 2 requests/s (120/min, verified
+        // 2027-01-01: homepage itself 429ed mid-update). 1 request per 2s
+        // (30/min) is the pace it tolerates; ~96 titles with chapter
+        // pagination take roughly 5-8 minutes. Reliability over speed.
+        //
+        // The retry interceptor is added BEFORE rateLimit() on purpose:
+        // rateLimit() registers its tagging interceptor at call time, so
+        // each retry re-enters the chain with a fresh tag and passes
+        // through the rate limiter again instead of bypassing it.
         addInterceptor { chain ->
-            var response = chain.proceed(chain.request())
             var attempt = 0
-            while (response.code == 429 && attempt < 3) {
+            while (true) {
+                val waitMs = cooldownUntilMs.get() - System.currentTimeMillis()
+                if (waitMs > 0) Thread.sleep(waitMs)
+                val response = chain.proceed(chain.request())
+                if (response.code != 429 || attempt >= 5) return@addInterceptor response
                 val retryAfter = response.header("Retry-After")?.toLongOrNull()
                 response.close()
-                Thread.sleep(((retryAfter ?: (5L shl attempt)).coerceIn(1, 30)) * 1000)
-                response = chain.proceed(chain.request())
+                // 10s, 20s, 40s, 60s, 60s — long enough for an nginx
+                // limit_req zone / throttled IP to recover mid-update.
+                val backoffSec = (retryAfter ?: (10L shl attempt)).coerceIn(5, 60)
+                cooldownUntilMs.set(System.currentTimeMillis() + backoffSec * 1000)
                 attempt++
             }
-            response
+            @Suppress("UNREACHABLE_CODE")
+            throw IllegalStateException()
         }
+        rateLimit(1, 2.seconds, interval = 2.seconds)
     }
 
     private val nextPageSelector = "a[rel=next]"
