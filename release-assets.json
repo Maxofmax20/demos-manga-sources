@@ -231,12 +231,12 @@
   },
   "eu.kanade.tachiyomi.extension.ar.mangastarz": {
     "apk": {
-      "name": "tachiyomi-ar.mangastarz-v1.6.69.apk",
-      "sha256": "1fd403d5cd2615bc8ba6ad29fb107b0ead161bdb5509baa9be1fb615362c1d88"
+      "name": "tachiyomi-ar.mangastarz-v1.6.70.apk",
+      "sha256": "8b7144a27cf3aad54834a100a8316849107ca734d26c95cb845f734d895978de"
     },
     "jar": {
-      "name": "tachiyomi-ar.mangastarz-v1.6.69.jar",
-      "sha256": "92e400ed8865387ade91daf089ae6c7ca7b56d484e15f1123102afea56a3d965"
+      "name": "tachiyomi-ar.mangastarz-v1.6.70.jar",
+      "sha256": "73e177560ff716620bff3b13fe80ff8bf543ceae82c8843755fd67844cfb50a9"
     }
   },
   "eu.kanade.tachiyomi.extension.ar.mangaswat": {
@@ -381,12 +381,12 @@
   },
   "eu.kanade.tachiyomi.extension.ar.teamx": {
     "apk": {
-      "name": "tachiyomi-ar.teamx-v1.6.33.apk",
-      "sha256": "58b3646d493ecc9400d6a25284fee10bc9bc38248043e37a66f5ab3dc832dcb7"
+      "name": "tachiyomi-ar.teamx-v1.6.34.apk",
+      "sha256": "0da51b92fcf29eea1dad19f9e401a2b1b3b3f9905088bd196b130e2a3535c4a2"
     },
     "jar": {
-      "name": "tachiyomi-ar.teamx-v1.6.33.jar",
-      "sha256": "80359279860cf504eea582ba6e067d0ec355e198f455c8752f4d743c16e5699a"
+      "name": "tachiyomi-ar.teamx-v1.6.34.jar",
+      "sha256": "2b1f5f9c3ae984069aed0c03484363be275f38550dabb071c4d08b99c96d76f7"
     }
   },
   "eu.kanade.tachiyomi.extension.ar.xsanomanga": {
