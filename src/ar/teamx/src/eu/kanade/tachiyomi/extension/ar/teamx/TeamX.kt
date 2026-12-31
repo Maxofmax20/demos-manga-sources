@@ -23,12 +23,29 @@ import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.OkHttpClient
 import okhttp3.Response
 import org.jsoup.nodes.Document
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
 @Source
 abstract class TeamX : KeiSource() {
     override fun OkHttpClient.Builder.configureClient(): OkHttpClient.Builder = apply {
-        rateLimit(10, 1.seconds)
+        // fareeqx.com (ex-olympustaff.com) sits behind Cloudflare and answers
+        // HTTP 429 when a library update fires requests in bursts; 10/s was
+        // far too fast. 2/s spaced 500ms apart keeps ~100 titles to a few
+        // minutes, and a 429 is retried with backoff instead of failing.
+        rateLimit(2, 1.seconds, interval = 500.milliseconds)
+        addInterceptor { chain ->
+            var response = chain.proceed(chain.request())
+            var attempt = 0
+            while (response.code == 429 && attempt < 3) {
+                val retryAfter = response.header("Retry-After")?.toLongOrNull()
+                response.close()
+                Thread.sleep(((retryAfter ?: (5L shl attempt)).coerceIn(1, 30)) * 1000)
+                response = chain.proceed(chain.request())
+                attempt++
+            }
+            response
+        }
     }
 
     private val nextPageSelector = "a[rel=next]"

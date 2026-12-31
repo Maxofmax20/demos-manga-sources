@@ -5,6 +5,7 @@ import eu.kanade.tachiyomi.source.model.SManga
 import keiyoushi.annotation.Source
 import keiyoushi.lib.randomua.UserAgentType
 import keiyoushi.lib.randomua.setRandomUserAgent
+import keiyoushi.network.rateLimit
 import okhttp3.Dns
 import okhttp3.Headers
 import okhttp3.OkHttpClient
@@ -12,6 +13,8 @@ import java.net.Inet4Address
 import java.net.InetAddress
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 
 @Source
 abstract class MangaStarz : Madara() {
@@ -20,6 +23,10 @@ abstract class MangaStarz : Madara() {
     // The site moved starzmanga.com -> .net -> .org (301 chain); cover all hosts.
     // .github/workflows/mangastarz-autoupdate.yml follows future moves automatically.
     override fun OkHttpClient.Builder.configureClient(): OkHttpClient.Builder = apply {
+        // Bulk library updates fired unthrottled requests and Cloudflare
+        // started challenging mid-run, surfacing as "No chapters found"
+        // for the tail of the list. Pace requests like Team X.
+        rateLimit(2, 1.seconds, interval = 500.milliseconds)
         dns(object : Dns {
             override fun lookup(hostname: String): List<InetAddress> {
                 val addresses = Dns.SYSTEM.lookup(hostname)
